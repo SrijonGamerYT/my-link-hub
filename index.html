@@ -32,6 +32,7 @@ body{margin:0;min-height:100vh;min-height:100dvh;color:var(--text);background:va
 button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer}
 a{color:inherit;text-decoration:none}
+button,a,label{touch-action:manipulation}
 
 /* background layers */
 .bg{position:fixed;inset:0;z-index:-2;background:
@@ -42,14 +43,14 @@ a{color:inherit;text-decoration:none}
   background-size:cover;background-position:center;transform:translateZ(0)}
 .bg.img{background-image:var(--bgimg);}
 .bg-veil{position:fixed;inset:0;z-index:-1;pointer-events:none;background:rgba(0,0,0,0);transition:.4s}
-.has-bg .bg-veil{background:rgba(8,6,16,.5);backdrop-filter:blur(14px) saturate(120%);-webkit-backdrop-filter:blur(14px) saturate(120%)}
+.has-bg .bg-veil{background:rgba(8,6,16,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 
 .wrap{max-width:640px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 18px calc(96px + env(safe-area-inset-bottom))}
 
 /* banners */
 .banner{margin:6px 0 14px;padding:10px 16px;text-align:center;font-size:.9rem;font-weight:500;line-height:1.4;border-radius:16px;
   background:linear-gradient(120deg,rgba(var(--a-rgb),.22),rgba(var(--b-rgb),.18));border:1px solid var(--border);
-  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 8px 30px rgba(var(--a-rgb),.15);white-space:pre-wrap;word-break:break-word}
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 4px 16px rgba(var(--a-rgb),.14);white-space:pre-wrap;word-break:break-word}
 .banner.bottom{margin-top:26px}
 
 /* header */
@@ -68,7 +69,7 @@ h1{margin:0;font-size:1.55rem;letter-spacing:-.02em;line-height:1.15;word-break:
 .search{position:sticky;top:0;z-index:20;margin:14px -18px 0;padding:8px 18px 10px;
   background:linear-gradient(to bottom,rgba(0,0,0,.28),transparent)}
 .sbox{display:flex;align-items:center;gap:10px;padding:0 14px;height:50px;border-radius:16px;background:var(--glass-strong);
-  border:1px solid var(--border);backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%);
+  border:1px solid var(--border);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
   transition:border-color .25s,box-shadow .25s}
 .sbox:focus-within{border-color:rgba(var(--a-rgb),.7);box-shadow:0 0 0 4px rgba(var(--a-rgb),.18)}
 .sbox svg{flex:none;opacity:.7}
@@ -80,28 +81,37 @@ h1{margin:0;font-size:1.55rem;letter-spacing:-.02em;line-height:1.15;word-break:
 /* tabs */
 .tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 18px 12px;margin:0 -18px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
 .tabs::-webkit-scrollbar{display:none}
-.tab{flex:none;scroll-snap-align:start;padding:9px 16px;border-radius:999px;border:1px solid var(--border);background:var(--glass);
-  font-size:.9rem;font-weight:600;color:var(--muted);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-  transition:transform .25s var(--ease),background .25s,color .25s,box-shadow .25s}
+.tab{flex:none;scroll-snap-align:start;padding:9px 16px;border-radius:999px;border:1px solid var(--border);background:rgba(255,255,255,.08);
+  font-size:.9rem;font-weight:600;color:var(--muted);transition:transform .25s var(--ease),background-color .25s,color .25s}
 .tab:active{transform:scale(.95)}
-.tab.on{color:#fff;background:linear-gradient(135deg,rgba(var(--a-rgb),.85),rgba(var(--b-rgb),.75));border-color:transparent;box-shadow:0 6px 22px rgba(var(--a-rgb),.4)}
+.tab.on{color:#fff;background:linear-gradient(135deg,rgba(var(--a-rgb),.85),rgba(var(--b-rgb),.75));border-color:transparent}
 
 /* cards */
 #list{display:flex;flex-direction:column;gap:14px;padding:6px 6px 0}
+/* cards: translucent dark surface (no per-card backdrop-filter); glow/highlight is an opacity-only overlay */
+:root{--card:rgba(18,13,32,.6)}
+[data-theme="blue"]{--card:rgba(8,16,42,.6)}[data-theme="cyber"]{--card:rgba(8,10,24,.62)}
+[data-theme="emerald"]{--card:rgba(6,24,18,.6)}[data-theme="crimson"]{--card:rgba(32,8,14,.6)}[data-theme="obsidian"]{--card:rgba(12,12,15,.66)}
 .card{position:relative;display:flex;align-items:center;gap:14px;padding:14px;border-radius:22px;
-  background:var(--glass);border:1px solid var(--border);
-  backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);
-  box-shadow:0 4px 18px rgba(0,0,0,.25);
-  transform:translateZ(0) scale(1);will-change:transform;
-  transition:transform .38s var(--ease),box-shadow .38s var(--ease),background .3s,border-color .3s;
-  animation:rise .55s var(--ease) both;animation-delay:calc(var(--i)*40ms);touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-.card.active{transform:translateZ(0) scale(1.035);background:var(--glass-strong);border-color:rgba(var(--a-rgb),.55);
-  box-shadow:0 14px 40px rgba(var(--a-rgb),.32),0 0 0 1px rgba(var(--a-rgb),.25);z-index:2}
-@media (hover:hover){.card:hover{transform:translateZ(0) scale(1.035);background:var(--glass-strong);border-color:rgba(var(--a-rgb),.55);
-  box-shadow:0 14px 40px rgba(var(--a-rgb),.32),0 0 0 1px rgba(var(--a-rgb),.25);z-index:2}}
+  background:linear-gradient(rgba(255,255,255,.07),rgba(255,255,255,.03)),var(--card);border:1px solid var(--border);
+  box-shadow:0 2px 10px rgba(0,0,0,.22);
+  transform:translateZ(0);
+  transition:transform .3s var(--ease),border-color .25s;
+  touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;contain:layout style}
+.card.enter{animation:rise .4s var(--ease) backwards;animation-delay:calc(var(--i,0)*30ms)}
+.card.noanim{animation:none}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;
+  background:rgba(255,255,255,.06);box-shadow:0 12px 32px rgba(var(--a-rgb),.3),0 0 0 1px rgba(var(--a-rgb),.2);
+  transition:opacity .3s var(--ease)}
+.card.active{transform:translateZ(0) scale(1.035);border-color:rgba(var(--a-rgb),.55);z-index:2;will-change:transform}
+.card.active::after{opacity:1}
+@media (hover:hover){
+  body:not(.scrolling) .card:hover{transform:translateZ(0) scale(1.035);border-color:rgba(var(--a-rgb),.55);z-index:2}
+  body:not(.scrolling) .card:hover::after{opacity:1}
+}
 .card.pinned::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:3px;background:linear-gradient(var(--a),var(--b))}
 .card.dim{opacity:.6;border-style:dashed}
-@keyframes rise{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translate3d(0,12px,0)}}
 .ico{width:52px;height:52px;border-radius:15px;flex:none;display:grid;place-items:center;overflow:hidden;
   background:rgba(255,255,255,.08);border:1px solid var(--border)}
 .ico img{width:100%;height:100%;object-fit:cover}
@@ -126,13 +136,13 @@ h3{margin:0;font-size:1.05rem;font-weight:700;letter-spacing:-.01em;overflow:hid
 /* floating admin button */
 .fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:30;
   width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--border);
-  background:var(--glass-strong);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);opacity:.45;transition:.3s}
+  background:var(--glass-strong);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:.45;transition:opacity .3s,transform .3s}
 .fab:hover,.fab.admin{opacity:1}
 .fab.admin{background:linear-gradient(135deg,var(--a),var(--b));border-color:transparent;box-shadow:0 8px 24px rgba(var(--a-rgb),.5)}
 
 /* overlays / sheets */
-.overlay{position:fixed;inset:0;z-index:100;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55);
-  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.overlay{position:fixed;inset:0;z-index:100;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.6);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .overlay.open{display:flex;animation:fade .25s ease}
 @keyframes fade{from{opacity:0}}
 .sheet{width:100%;max-width:640px;max-height:92dvh;max-height:92vh;overflow:auto;border-radius:28px 28px 0 0;padding:22px 20px calc(24px + env(safe-area-inset-bottom));
@@ -189,7 +199,7 @@ select.inp option{background:#16102a;color:#fff}
 .prev{margin-top:8px;max-height:90px;border-radius:12px;display:block}
 
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:200;opacity:0;pointer-events:none;
-  padding:11px 18px;border-radius:14px;background:rgba(20,16,32,.92);border:1px solid var(--border);backdrop-filter:blur(14px);font-size:.88rem;font-weight:600;
+  padding:11px 18px;border-radius:14px;background:rgba(20,16,32,.96);border:1px solid var(--border);font-size:.88rem;font-weight:600;
   transition:.35s var(--ease);max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
@@ -263,554 +273,4 @@ select.inp option{background:#16102a;color:#fff}
     <div class="row"><input class="inp" id="bLogo" placeholder="https://…/logo.png" style="flex:1;min-width:150px"><label class="btn" style="cursor:pointer">Upload<input type="file" id="bLogoFile" accept="image/*" hidden></label></div>
     <label class="lbl">Theme</label><div class="themes" id="themes"></div>
     <label class="lbl">Custom background image (URL or upload)</label>
-    <div class="row"><input class="inp" id="bBg" placeholder="https://…/wallpaper.jpg" style="flex:1;min-width:150px"><label class="btn" style="cursor:pointer">Upload<input type="file" id="bBgFile" accept="image/*" hidden></label></div>
-    <div class="row" style="margin-top:8px"><button class="btn" id="bBgClear">Remove background</button></div>
-    <p class="hint">A frosted blur layer is always kept on top of your image so text stays readable.</p>
-    <label class="switch">Show click counters<input type="checkbox" id="showClicks"></label>
-  </section>
-
-  <section class="pane" id="pane-data">
-    <label class="lbl">Backup</label>
-    <div class="row"><button class="btn primary" id="exportBtn">Export JSON</button><label class="btn" style="cursor:pointer">Import JSON<input type="file" id="importFile" accept="application/json,.json" hidden></label></div>
-    <button class="btn" id="resetClicks" style="margin-top:10px">Reset all click counters</button>
-    <label class="lbl">Change PIN</label>
-    <input class="inp" id="newPin" type="password" inputmode="numeric" placeholder="New PIN (4–12 digits)" maxlength="12">
-    <input class="inp" id="newPin2" type="password" inputmode="numeric" placeholder="Repeat new PIN" maxlength="12" style="margin-top:8px">
-    <div class="row" style="margin-top:10px"><button class="btn primary" id="savePin">Save PIN</button><button class="btn danger" id="lockBtn">Lock admin</button></div>
-  </section>
-</div></div>
-
-<!-- LINK FORM -->
-<div class="overlay" id="formOv" style="z-index:110"><div class="sheet">
-  <h2><span id="formTitle">Add link</span><button class="x" data-close="formOv" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></h2>
-  <input type="hidden" id="fId">
-  <label class="lbl">Title *</label><input class="inp" id="fTitle" maxlength="80">
-  <label class="lbl">URL *</label><input class="inp" id="fUrl" type="url" inputmode="url" placeholder="https://example.com" autocapitalize="off">
-  <label class="lbl">Description</label><textarea class="inp" id="fDesc" maxlength="240" placeholder="What is this website for?"></textarea>
-  <label class="lbl">Category</label><select class="inp" id="fCat"></select>
-  <label class="lbl">Custom icon (optional URL or upload)</label>
-  <div class="row"><input class="inp" id="fIcon" placeholder="Leave empty for auto favicon" style="flex:1;min-width:150px"><label class="btn" style="cursor:pointer">Upload<input type="file" id="fIconFile" accept="image/*" hidden></label></div>
-  <label class="switch">Pinned<input type="checkbox" id="fPin"></label>
-  <label class="switch">Private (only visible when admin)<input type="checkbox" id="fPriv"></label>
-  <label class="switch">Hidden (temporarily removed from list)<input type="checkbox" id="fHide"></label>
-  <div class="row" style="margin-top:20px;justify-content:flex-end"><button class="btn" data-close="formOv">Cancel</button><button class="btn primary" id="fSave">Save link</button></div>
-</div></div>
-
-<div class="toast" id="toast"></div>
-
-<script>
-/* ============ Firebase config ============ */
-const firebaseConfig = {
-  apiKey: "AIzaSyBjhwPfULAhFDuDtiWeyq-xJ8niurj8BRE",
-  authDomain: "my-link-hub-46495.firebaseapp.com",
-  databaseURL: "https://my-link-hub-46495-default-rtdb.firebaseio.com",
-  projectId: "my-link-hub-46495",
-  storageBucket: "my-link-hub-46495.firebasestorage.app",
-  messagingSenderId: "943175989841",
-  appId: "1:943175989841:web:4abc6086370215c1201670",
-  measurementId: "G-FS34LCPTYW"
-};
-const DB_ROOT = 'linkhub';
-const FB_VER = '10.14.1';
-
-/* ============ helpers ============ */
-const $ = s => document.querySelector(s);
-const $$ = s => [...document.querySelectorAll(s)];
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-function cleanUrl(u){
-  u = (u || '').trim(); if(!u) return '';
-  if(!/^[a-z][a-z0-9+.-]*:/i.test(u)) u = 'https://' + u;
-  try{ const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : ''; }catch{ return ''; }
-}
-const hostOf = u => { try{ return new URL(u).hostname.replace(/^www\./,''); }catch{ return ''; } };
-const safeImg = u => { u = (u||'').trim(); return /^(https?:\/\/|data:image\/)/i.test(u) ? u : ''; };
-let toastT;
-function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(()=>t.classList.remove('show'), 2200); }
-async function hashPin(p){
-  const s = 'linkhub:' + p;
-  if(window.crypto && crypto.subtle){
-    const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
-    return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2,'0')).join('');
-  }
-  let h = 5381; for(const c of s) h = ((h << 5) + h + c.charCodeAt(0)) >>> 0; return 'x' + h.toString(16);
-}
-function fileToDataURL(file, max, q){
-  return new Promise((res, rej) => {
-    const r = new FileReader();
-    r.onerror = rej;
-    r.onload = () => {
-      const img = new Image();
-      img.onerror = rej;
-      img.onload = () => {
-        const sc = Math.min(1, max / Math.max(img.width, img.height));
-        const c = document.createElement('canvas');
-        c.width = Math.max(1, Math.round(img.width * sc)); c.height = Math.max(1, Math.round(img.height * sc));
-        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-        res(c.toDataURL(max <= 256 ? 'image/png' : 'image/jpeg', q));
-      };
-      img.src = r.result;
-    };
-    r.readAsDataURL(file);
-  });
-}
-
-/* ============ state ============ */
-const THEMES = [
-  ['purple','Deep Purple Glass','#a855f7,#ec4899'],['blue','Midnight Blue','#3b82f6,#22d3ee'],['cyber','Neon Cyber','#22f5ff,#ff2bd6'],
-  ['emerald','Emerald Dark','#10b981,#a3e635'],['crimson','Crimson Velvet','#ef4444,#f97316'],['obsidian','Pure Obsidian','#6b7280,#d1d5db']
-];
-const DEF = {
-  settings:{ name:'My Link Hub', subtitle:'All my favourite places, one tap away.', logo:'', theme:'purple', bg:'', showClicks:true,
-    topOn:false, topText:'', bottomOn:false, bottomText:'', pinHash:'' },
-  categories:{ anime:{name:'Anime',order:0}, music:{name:'Music',order:1}, games:{name:'Games',order:2}, tools:{name:'Tools',order:3} },
-  links:{}
-};
-const clone = o => JSON.parse(JSON.stringify(o));
-let state = clone(DEF);
-let admin = sessionStorage.getItem('lh_admin') === '1';
-let curCat = 'all', query = '';
-let fb = null;
-
-function normalize(v){
-  v = v || {};
-  return { settings: Object.assign({}, DEF.settings, v.settings || {}), categories: v.categories || {}, links: v.links || {} };
-}
-try{ const c = localStorage.getItem('linkhub_state'); if(c) state = normalize(JSON.parse(c)); }catch{}
-const localSave = () => { try{ localStorage.setItem('linkhub_state', JSON.stringify(state)); }catch{} };
-
-function commit(path, val){
-  const parts = path.split('/'); let o = state;
-  for(let i = 0; i < parts.length - 1; i++) o = (o[parts[i]] ??= {});
-  const k = parts[parts.length - 1];
-  if(val === null) delete o[k]; else o[k] = val;
-  localSave(); renderAll();
-  if(fb && fb.ok) fb.set(fb.ref(fb.db, DB_ROOT + '/' + path), val).catch(e => toast('Sync failed: ' + (e.code || e.message)));
-}
-function pushAll(){
-  localSave(); renderAll();
-  if(fb && fb.ok) fb.set(fb.ref(fb.db, DB_ROOT), JSON.parse(JSON.stringify(state))).catch(e => toast('Sync failed: ' + (e.code || e.message)));
-}
-
-/* ============ Firebase ============ */
-function setSync(s, msg){ const d = $('#sync'); d.className = 'sync ' + s; d.title = msg; }
-async function initFirebase(){
-  try{
-    const [app, dbm] = await Promise.all([
-      import(`https://www.gstatic.com/firebasejs/${FB_VER}/firebase-app.js`),
-      import(`https://www.gstatic.com/firebasejs/${FB_VER}/firebase-database.js`)
-    ]);
-    const a = app.initializeApp(firebaseConfig);
-    const db = dbm.getDatabase(a);
-    fb = { db, ref: dbm.ref, set: dbm.set, update: dbm.update, increment: dbm.increment, ok: true };
-    dbm.onValue(dbm.ref(db, '.info/connected'), s => s.val() ? setSync('on', 'Live sync') : setSync('off', 'Offline – showing saved copy'));
-    dbm.onValue(dbm.ref(db, DB_ROOT), async snap => {
-      const v = snap.val();
-      if(v === null){
-        // first run: seed defaults with default PIN 1234
-        state = clone(DEF); state.settings.pinHash = await hashPin('1234');
-        pushAll(); return;
-      }
-      state = normalize(v);
-      if(!state.settings.pinHash){ state.settings.pinHash = await hashPin('1234'); fb.set(dbm.ref(db, DB_ROOT + '/settings/pinHash'), state.settings.pinHash).catch(()=>{}); }
-      localSave(); renderAll();
-    }, err => { setSync('off', 'Database error: ' + err.code); toast('Cloud read failed – using local copy'); });
-  }catch(e){
-    fb = null; setSync('off', 'Cloud unavailable – local mode');
-  }
-}
-
-/* ============ render ============ */
-const ICON = {
-  copy:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="3"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>',
-  edit:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>',
-  pin:'<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M14 3l7 7-3 1-3 3 1 5-2 2-4-6-6 6-1-1 6-6-6-4 2-2 5 1 3-3z"/></svg>',
-  eye:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
-  lock:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
-  trash:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
-  up:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg>',
-  down:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>'
-};
-const sortedCats = () => Object.entries(state.categories).map(([id,c]) => ({id, ...c})).sort((a,b) => (a.order||0) - (b.order||0));
-const allLinks = () => Object.entries(state.links).map(([id,l]) => ({...l, id})).sort((a,b) => (a.order||0) - (b.order||0));
-
-function visibleLinks(){
-  const q = query.trim().toLowerCase();
-  let arr = allLinks().filter(l => admin || !(l.hidden || l.private));
-  if(curCat !== 'all') arr = arr.filter(l => l.cat === curCat);
-  if(q) arr = arr.filter(l => {
-    const cn = (state.categories[l.cat]?.name || '').toLowerCase();
-    return [l.title, l.desc, l.url, cn].some(s => (s || '').toLowerCase().includes(q));
-  });
-  // pinned first (stable)
-  return arr.map((l,i) => ({l,i})).sort((a,b) => (b.l.pinned?1:0) - (a.l.pinned?1:0) || a.i - b.i).map(x => x.l);
-}
-function iconSrc(l){ return safeImg(l.icon) || ('https://www.google.com/s2/favicons?domain=' + encodeURIComponent(hostOf(l.url)) + '&sz=128'); }
-function iconHTML(l){
-  const letter = esc((l.title || '?').trim().charAt(0).toUpperCase() || '?');
-  const h = safeImg(l.icon) ? '' : hostOf(l.url); // only auto-favicons get the DuckDuckGo fallback
-  return `<img src="${esc(iconSrc(l))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-letter="${letter}"${h ? ` data-host="${esc(h)}"` : ''}>`;
-}
-function cardHTML(l, i){
-  const cat = state.categories[l.cat];
-  return `<a class="card${l.pinned?' pinned':''}${(l.hidden||l.private)?' dim':''}" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer" data-id="${esc(l.id)}" style="--i:${Math.min(i,12)}" draggable="false">
-    <div class="ico">${iconHTML(l)}</div>
-    <div class="body">
-      <div class="t-row"><h3>${esc(l.title)}</h3>${l.pinned?`<span class="pin" title="Pinned">${ICON.pin}</span>`:''}</div>
-      ${l.desc?`<p class="desc">${esc(l.desc)}</p>`:''}
-      <div class="meta"><span class="host">${esc(hostOf(l.url))}</span>${cat?`<span class="chip">${esc(cat.name)}</span>`:''}
-        ${admin&&l.private?'<span class="chip warn">Private</span>':''}${admin&&l.hidden?'<span class="chip warn">Hidden</span>':''}
-        ${state.settings.showClicks?`<span class="chip clicks" data-clicks>${l.clicks||0} clicks</span>`:''}</div>
-    </div>
-    <div class="acts"><button class="pill" data-act="copy" type="button">${ICON.copy}<span>Copy</span></button>${admin?`<button class="pill" data-act="edit" type="button">${ICON.edit}<span>Edit</span></button>`:''}</div>
-  </a>`;
-}
-function renderMain(){
-  const s = state.settings;
-  document.documentElement.dataset.theme = THEMES.some(t => t[0] === s.theme) ? s.theme : 'purple';
-  document.title = s.name || 'Link Hub';
-  $('#siteName').textContent = s.name || 'Link Hub';
-  $('#siteSub').textContent = s.subtitle || '';
-  $('#siteSub').style.display = s.subtitle ? '' : 'none';
-  const logo = $('#logo'), ls = safeImg(s.logo);
-  logo.innerHTML = ls ? `<img src="${esc(ls)}" alt="" referrerpolicy="no-referrer">` : esc((s.name || 'L').trim().charAt(0).toUpperCase());
-  const bg = $('#bg'), bs = safeImg(s.bg);
-  if(bs){ bg.classList.add('img'); bg.style.setProperty('--bgimg', `url("${bs.replace(/"/g,'%22')}")`); document.body.classList.add('has-bg'); }
-  else { bg.classList.remove('img'); document.body.classList.remove('has-bg'); }
-  const tb = $('#topBanner'), bb = $('#bottomBanner');
-  tb.hidden = !(s.topOn && s.topText); tb.textContent = s.topText || '';
-  bb.hidden = !(s.bottomOn && s.bottomText); bb.textContent = s.bottomText || '';
-
-  // tabs
-  if(curCat !== 'all' && !state.categories[curCat]) curCat = 'all';
-  const tabs = [{id:'all',name:'All'}, ...sortedCats()];
-  $('#tabs').innerHTML = tabs.map(t => `<button class="tab${t.id===curCat?' on':''}" data-cat="${esc(t.id)}">${esc(t.name)}</button>`).join('');
-
-  // list
-  const arr = visibleLinks();
-  $('#list').innerHTML = arr.length ? arr.map(cardHTML).join('') :
-    `<div class="empty">${query ? 'No links match your search.' : (Object.keys(state.links).length ? 'Nothing in this category yet.' : 'No links yet.' + (admin ? ' Open the admin panel to add some.' : ''))}</div>`;
-
-  $('#fab').classList.toggle('admin', admin);
-  updatePWA();
-}
-function renderAdmin(){
-  if(!$('#adminOv').classList.contains('open')) return;
-  const links = allLinks();
-  $('#linkCount').textContent = links.length + ' link' + (links.length === 1 ? '' : 's');
-  $('#adminLinks').innerHTML = links.map((l, i) => `
-    <div class="arow" data-id="${esc(l.id)}">
-      <div class="ico">${iconHTML(l)}</div>
-      <div class="nm"><b>${esc(l.title)}</b><small>${esc(state.categories[l.cat]?.name || 'Uncategorized')} · ${l.clicks||0} clicks</small></div>
-      <div class="mini">
-        <button data-a="up" title="Move up" ${i===0?'disabled':''}>${ICON.up}</button>
-        <button data-a="down" title="Move down" ${i===links.length-1?'disabled':''}>${ICON.down}</button>
-        <button data-a="pin" class="${l.pinned?'on':''}" title="Pin">${ICON.pin}</button>
-        <button data-a="hide" class="${l.hidden?'on':''}" title="Hide">${ICON.eye}</button>
-        <button data-a="priv" class="${l.private?'on':''}" title="Private">${ICON.lock}</button>
-        <button data-a="edit" title="Edit">${ICON.edit}</button>
-        <button data-a="del" class="del" title="Delete">${ICON.trash}</button>
-      </div>
-    </div>`).join('') || '<p class="hint">No links yet. Tap “Add link”.</p>';
-  $('#adminCats').innerHTML = sortedCats().map(c => `
-    <div class="arow" data-id="${esc(c.id)}"><div class="nm"><b>${esc(c.name)}</b><small>${allLinks().filter(l => l.cat === c.id).length} links</small></div>
-      <div class="mini"><button data-a="cup" ${''}>${ICON.up}</button><button data-a="cdown">${ICON.down}</button><button data-a="cedit">${ICON.edit}</button><button data-a="cdel" class="del">${ICON.trash}</button></div></div>`).join('') || '<p class="hint">No categories yet.</p>';
-  $('#themes').innerHTML = THEMES.map(t => `<button class="sw${state.settings.theme===t[0]?' on':''}" data-theme="${t[0]}" style="background:linear-gradient(135deg,${t[2]})">${t[1]}</button>`).join('');
-}
-function fillFields(){
-  const s = state.settings;
-  $('#topText').value = s.topText || ''; $('#topOn').checked = !!s.topOn;
-  $('#bottomText').value = s.bottomText || ''; $('#bottomOn').checked = !!s.bottomOn;
-  $('#bName').value = s.name || ''; $('#bSub').value = s.subtitle || '';
-  $('#bLogo').value = (s.logo || '').startsWith('data:') ? '' : (s.logo || '');
-  $('#bBg').value = (s.bg || '').startsWith('data:') ? '' : (s.bg || '');
-  $('#showClicks').checked = !!s.showClicks;
-}
-function renderAll(){ renderMain(); renderAdmin(); }
-
-/* ============ PWA ============ */
-let pwaKey = '';
-function updatePWA(){
-  const s = state.settings, key = s.name + '|' + s.logo + '|' + s.theme;
-  if(key === pwaKey) return; pwaKey = key;
-  const c = document.createElement('canvas'); c.width = c.height = 512; const x = c.getContext('2d');
-  const cs = getComputedStyle(document.documentElement);
-  const a = cs.getPropertyValue('--a').trim() || '#a855f7', b = cs.getPropertyValue('--b').trim() || '#ec4899';
-  const finish = () => {
-    const png = c.toDataURL('image/png');
-    $('#faviconLink').href = png; $('#touchIconLink').href = png;
-    const bg1 = cs.getPropertyValue('--bg1').trim() || '#0d0618';
-    const m = { name: s.name || 'Link Hub', short_name: (s.name || 'Link Hub').slice(0, 12), start_url: location.href.split('#')[0],
-      display: 'standalone', background_color: bg1, theme_color: bg1, icons: [{ src: png, sizes: '512x512', type: 'image/png', purpose: 'any' }] };
-    try{ $('#manifestLink').href = URL.createObjectURL(new Blob([JSON.stringify(m)], {type:'application/manifest+json'})); }catch{}
-    document.querySelector('meta[name=theme-color]').content = bg1;
-  };
-  const g = x.createLinearGradient(0,0,512,512); g.addColorStop(0,a); g.addColorStop(1,b);
-  x.fillStyle = g; x.fillRect(0,0,512,512);
-  if((s.logo || '').startsWith('data:image')){
-    const im = new Image(); im.onload = () => { x.drawImage(im, 0, 0, 512, 512); finish(); }; im.onerror = () => { drawLetter(); finish(); }; im.src = s.logo;
-  } else { drawLetter(); finish(); }
-  function drawLetter(){ x.fillStyle = '#fff'; x.font = '800 300px -apple-system,Segoe UI,Arial'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText((s.name || 'L').trim().charAt(0).toUpperCase(), 256, 280); }
-}
-
-/* ============ list interactions ============ */
-// image fallback (error events don't bubble → capture)
-document.addEventListener('error', e => {
-  const t = e.target;
-  if(t.tagName === 'IMG' && t.dataset.letter){
-    // Stage 1: Google favicon failed -> try DuckDuckGo once
-    if(t.dataset.host && !t.dataset.ddg){
-      t.dataset.ddg = '1';
-      t.src = 'https://icons.duckduckgo.com/ip3/' + encodeURIComponent(t.dataset.host) + '.ico';
-      return;
-    }
-    // Stage 2: everything failed -> single-letter icon
-    const sp = document.createElement('span'); sp.className = 'let'; sp.textContent = t.dataset.letter; t.replaceWith(sp);
-  }
-}, true);
-
-async function copyText(t){
-  try{ await navigator.clipboard.writeText(t); return true; }catch{}
-  const ta = document.createElement('textarea'); ta.value = t; ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select();
-  let ok = false; try{ ok = document.execCommand('copy'); }catch{} ta.remove(); return ok;
-}
-function countClick(card){
-  const id = card.dataset.id, l = state.links[id]; if(!l) return;
-  l.clicks = (l.clicks || 0) + 1; localSave();
-  const el = card.querySelector('[data-clicks]'); if(el) el.textContent = l.clicks + ' clicks';
-  if(fb && fb.ok) fb.update(fb.ref(fb.db, DB_ROOT + '/links/' + id), { clicks: fb.increment(1) }).catch(()=>{});
-}
-$('#list').addEventListener('click', async e => {
-  const card = e.target.closest('.card'); if(!card) return;
-  const btn = e.target.closest('[data-act]');
-  if(btn){
-    e.preventDefault(); e.stopPropagation();
-    const l = state.links[card.dataset.id]; if(!l) return;
-    if(btn.dataset.act === 'copy'){
-      const ok = await copyText(l.url);
-      const sp = btn.querySelector('span'); btn.classList.toggle('ok', ok); sp.textContent = ok ? 'Copied!' : 'Failed';
-      setTimeout(() => { btn.classList.remove('ok'); sp.textContent = 'Copy'; }, 1400);
-    } else if(btn.dataset.act === 'edit') openForm(card.dataset.id);
-    return;
-  }
-  countClick(card);
-});
-$('#list').addEventListener('auxclick', e => { const c = e.target.closest('.card'); if(c && e.button === 1 && !e.target.closest('[data-act]')) countClick(c); });
-
-// touch-drag scaling
-let activeCard = null, raf = 0, tx = 0, ty = 0;
-const setActive = el => { if(el === activeCard) return; activeCard?.classList.remove('active'); activeCard = el; el?.classList.add('active'); };
-const cardAt = (x, y) => document.elementFromPoint(x, y)?.closest?.('#list .card') || null;
-function touchTrack(e){
-  const t = e.touches[0]; if(!t) return; tx = t.clientX; ty = t.clientY;
-  if(!raf) raf = requestAnimationFrame(() => { raf = 0; setActive(cardAt(tx, ty)); });
-}
-document.addEventListener('touchstart', touchTrack, {passive:true});
-document.addEventListener('touchmove', touchTrack, {passive:true});
-const touchEnd = () => setTimeout(() => setActive(null), 220);
-document.addEventListener('touchend', touchEnd, {passive:true});
-document.addEventListener('touchcancel', touchEnd, {passive:true});
-
-// search + tabs
-const qEl = $('#q');
-qEl.addEventListener('input', () => { query = qEl.value; $('#sbox').classList.toggle('has', !!query); renderMain(); });
-$('#qClear').addEventListener('click', () => { qEl.value = ''; query = ''; $('#sbox').classList.remove('has'); renderMain(); qEl.focus(); });
-$('#tabs').addEventListener('click', e => {
-  const b = e.target.closest('.tab'); if(!b) return; curCat = b.dataset.cat; renderMain();
-  $('#tabs').querySelector('.tab.on')?.scrollIntoView({inline:'center', block:'nearest', behavior:'smooth'});
-});
-
-/* ============ overlays / PIN ============ */
-const openOv = id => $('#' + id).classList.add('open');
-const closeOv = id => $('#' + id).classList.remove('open');
-document.addEventListener('click', e => {
-  const c = e.target.closest('[data-close]'); if(c) closeOv(c.dataset.close);
-  if(e.target.classList?.contains('overlay')) e.target.classList.remove('open');
-});
-document.addEventListener('keydown', e => { if(e.key === 'Escape') $$('.overlay.open').slice(-1).forEach(o => o.classList.remove('open')); });
-
-let fails = 0, lockUntil = 0;
-$('#fab').addEventListener('click', () => {
-  if(admin){ openAdmin(); return; }
-  $('#pinIn').value = ''; $('#pinErr').textContent = ''; openOv('pinOv'); setTimeout(() => $('#pinIn').focus(), 120);
-});
-async function tryPin(){
-  const now = Date.now();
-  if(now < lockUntil){ $('#pinErr').textContent = `Too many attempts. Wait ${Math.ceil((lockUntil - now)/1000)}s.`; return; }
-  const p = $('#pinIn').value.trim(); if(!p) return;
-  const h = await hashPin(p);
-  const expected = state.settings.pinHash || await hashPin('1234');
-  if(h === expected){
-    fails = 0; admin = true; sessionStorage.setItem('lh_admin', '1'); closeOv('pinOv'); renderMain(); openAdmin();
-  } else {
-    fails++; $('#pinIn').value = ''; $('#pinErr').textContent = 'Wrong PIN';
-    const s = $('#pinOv .sheet'); s.classList.remove('shake'); void s.offsetWidth; s.classList.add('shake');
-    if(fails >= 5){ lockUntil = Date.now() + 30000; fails = 0; $('#pinErr').textContent = 'Too many attempts. Try again in 30s.'; }
-  }
-}
-$('#pinGo').addEventListener('click', tryPin);
-$('#pinIn').addEventListener('keydown', e => { if(e.key === 'Enter') tryPin(); });
-
-function openAdmin(){ openOv('adminOv'); fillFields(); renderAdmin(); }
-$('#atabs').addEventListener('click', e => {
-  const b = e.target.closest('.atab'); if(!b) return;
-  $$('.atab').forEach(x => x.classList.toggle('on', x === b));
-  $$('.pane').forEach(p => p.classList.toggle('on', p.id === 'pane-' + b.dataset.tab));
-  fillFields(); renderAdmin();
-});
-$('#lockBtn').addEventListener('click', () => { admin = false; sessionStorage.removeItem('lh_admin'); closeOv('adminOv'); renderMain(); toast('Admin locked'); });
-
-/* ============ link form ============ */
-function openForm(id){
-  const l = id ? state.links[id] : null;
-  $('#formTitle').textContent = l ? 'Edit link' : 'Add link';
-  $('#fId').value = id || '';
-  $('#fTitle').value = l?.title || ''; $('#fUrl').value = l?.url || ''; $('#fDesc').value = l?.desc || '';
-  $('#fIcon').value = (l?.icon || '').startsWith('data:') ? '' : (l?.icon || '');
-  $('#fIcon').dataset.data = (l?.icon || '').startsWith('data:') ? l.icon : '';
-  $('#fPin').checked = !!l?.pinned; $('#fPriv').checked = !!l?.private; $('#fHide').checked = !!l?.hidden;
-  $('#fCat').innerHTML = '<option value="">Uncategorized</option>' + sortedCats().map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
-  $('#fCat').value = l?.cat || (curCat !== 'all' ? curCat : '');
-  openOv('formOv');
-}
-$('#addLink').addEventListener('click', () => openForm(null));
-$('#fIconFile').addEventListener('change', async e => {
-  const f = e.target.files[0]; if(!f) return;
-  try{ const d = await fileToDataURL(f, 128, .9); $('#fIcon').dataset.data = d; $('#fIcon').value = ''; $('#fIcon').placeholder = 'Image uploaded ✓'; }catch{ toast('Could not read image'); }
-  e.target.value = '';
-});
-$('#fIcon').addEventListener('input', () => { $('#fIcon').dataset.data = ''; });
-$('#fSave').addEventListener('click', () => {
-  const title = $('#fTitle').value.trim(), url = cleanUrl($('#fUrl').value);
-  if(!title) return toast('Please enter a title');
-  if(!url) return toast('Please enter a valid http(s) URL');
-  const id = $('#fId').value || uid(), old = state.links[id] || {};
-  const iconRaw = $('#fIcon').dataset.data || $('#fIcon').value.trim();
-  const link = {
-    id, title, url, desc: $('#fDesc').value.trim(), cat: $('#fCat').value, icon: safeImg(iconRaw),
-    pinned: $('#fPin').checked, private: $('#fPriv').checked, hidden: $('#fHide').checked,
-    clicks: old.clicks || 0, order: old.order ?? (Math.max(-1, ...allLinks().map(l => l.order || 0)) + 1), created: old.created || Date.now()
-  };
-  commit('links/' + id, link); closeOv('formOv'); toast('Link saved');
-});
-
-/* ============ admin link list ============ */
-$('#adminLinks').addEventListener('click', e => {
-  const b = e.target.closest('button[data-a]'); if(!b) return;
-  const id = b.closest('.arow').dataset.id, l = state.links[id]; if(!l) return;
-  switch(b.dataset.a){
-    case 'edit': openForm(id); break;
-    case 'pin': commit(`links/${id}/pinned`, !l.pinned); break;
-    case 'hide': commit(`links/${id}/hidden`, !l.hidden); break;
-    case 'priv': commit(`links/${id}/private`, !l.private); break;
-    case 'del': if(confirm(`Delete “${l.title}”?`)) commit('links/' + id, null); break;
-    case 'up': case 'down': {
-      const arr = allLinks(), i = arr.findIndex(x => x.id === id), j = i + (b.dataset.a === 'up' ? -1 : 1);
-      if(j < 0 || j >= arr.length) break;
-      const [a, c] = [arr[i], arr[j]];
-      // normalize orders so swap is reliable
-      arr.forEach((x, k) => { if(state.links[x.id].order !== k) { state.links[x.id].order = k; } });
-      const oa = i, oc = j;
-      state.links[a.id].order = oc; state.links[c.id].order = oa;
-      pushOrders(arr); break;
-    }
-  }
-});
-function pushOrders(arr){
-  localSave(); renderAll();
-  if(fb && fb.ok){ const u = {}; arr.forEach(x => u['links/' + x.id + '/order'] = state.links[x.id].order);
-    fb.update(fb.ref(fb.db, DB_ROOT), u).catch(e => toast('Sync failed: ' + (e.code || e.message))); }
-}
-
-/* ============ categories ============ */
-function addCat(){
-  const n = $('#newCat').value.trim(); if(!n) return;
-  if(sortedCats().some(c => c.name.toLowerCase() === n.toLowerCase())) return toast('Category already exists');
-  const id = uid(); commit('categories/' + id, { name: n, order: Math.max(-1, ...sortedCats().map(c => c.order || 0)) + 1 });
-  $('#newCat').value = '';
-}
-$('#addCat').addEventListener('click', addCat);
-$('#newCat').addEventListener('keydown', e => { if(e.key === 'Enter') addCat(); });
-$('#adminCats').addEventListener('click', e => {
-  const b = e.target.closest('button[data-a]'); if(!b) return;
-  const id = b.closest('.arow').dataset.id, c = state.categories[id]; if(!c) return;
-  if(b.dataset.a === 'cedit'){
-    const n = prompt('Rename category', c.name); if(n && n.trim()) commit(`categories/${id}/name`, n.trim());
-  } else if(b.dataset.a === 'cdel'){
-    if(!confirm(`Delete “${c.name}”? Its links will become uncategorized.`)) return;
-    allLinks().filter(l => l.cat === id).forEach(l => commit(`links/${l.id}/cat`, ''));
-    if(curCat === id) curCat = 'all';
-    commit('categories/' + id, null);
-  } else {
-    const arr = sortedCats(), i = arr.findIndex(x => x.id === id), j = i + (b.dataset.a === 'cup' ? -1 : 1);
-    if(j < 0 || j >= arr.length) return;
-    arr.forEach((x, k) => state.categories[x.id].order = k);
-    state.categories[arr[i].id].order = j; state.categories[arr[j].id].order = i;
-    localSave(); renderAll();
-    if(fb && fb.ok){ const u = {}; arr.forEach(x => u['categories/' + x.id + '/order'] = state.categories[x.id].order); fb.update(fb.ref(fb.db, DB_ROOT), u).catch(()=>{}); }
-  }
-});
-
-/* ============ banners / branding ============ */
-$('#topText').addEventListener('change', e => commit('settings/topText', e.target.value));
-$('#bottomText').addEventListener('change', e => commit('settings/bottomText', e.target.value));
-$('#topOn').addEventListener('change', e => commit('settings/topOn', e.target.checked));
-$('#bottomOn').addEventListener('change', e => commit('settings/bottomOn', e.target.checked));
-$('#bName').addEventListener('change', e => commit('settings/name', e.target.value.trim() || 'My Link Hub'));
-$('#bSub').addEventListener('change', e => commit('settings/subtitle', e.target.value.trim()));
-$('#showClicks').addEventListener('change', e => commit('settings/showClicks', e.target.checked));
-$('#bLogo').addEventListener('change', e => commit('settings/logo', safeImg(e.target.value)));
-$('#bBg').addEventListener('change', e => commit('settings/bg', safeImg(e.target.value)));
-$('#bLogoFile').addEventListener('change', async e => {
-  const f = e.target.files[0]; if(!f) return;
-  try{ commit('settings/logo', await fileToDataURL(f, 256, .9)); $('#bLogo').value = ''; toast('Logo updated'); }catch{ toast('Could not read image'); }
-  e.target.value = '';
-});
-$('#bBgFile').addEventListener('change', async e => {
-  const f = e.target.files[0]; if(!f) return;
-  try{ commit('settings/bg', await fileToDataURL(f, 1400, .72)); $('#bBg').value = ''; toast('Background updated'); }catch{ toast('Could not read image'); }
-  e.target.value = '';
-});
-$('#bBgClear').addEventListener('click', () => { commit('settings/bg', ''); $('#bBg').value = ''; toast('Background removed'); });
-$('#themes').addEventListener('click', e => { const b = e.target.closest('.sw'); if(b) commit('settings/theme', b.dataset.theme); });
-
-/* ============ backup / pin ============ */
-$('#exportBtn').addEventListener('click', () => {
-  const out = clone(state); delete out.settings.pinHash;
-  const blob = new Blob([JSON.stringify({ app: 'linkhub', version: 1, exported: new Date().toISOString(), ...out }, null, 2)], { type: 'application/json' });
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
-  a.download = 'linkhub-backup-' + new Date().toISOString().slice(0, 10) + '.json'; document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 2000); toast('Backup downloaded');
-});
-$('#importFile').addEventListener('change', async e => {
-  const f = e.target.files[0]; e.target.value = ''; if(!f) return;
-  try{
-    const d = JSON.parse(await f.text());
-    if(!d || typeof d !== 'object' || (!d.links && !d.categories && !d.settings)) throw new Error('bad');
-    if(!confirm('Replace all current links, categories and settings with this backup?')) return;
-    const keep = state.settings.pinHash;
-    const n = normalize(d); n.settings.pinHash = keep;
-    // sanitize
-    Object.values(n.links).forEach(l => { l.url = cleanUrl(l.url); l.icon = safeImg(l.icon); });
-    Object.keys(n.links).forEach(k => { if(!n.links[k].url || !n.links[k].title) delete n.links[k]; });
-    state = n; pushAll(); fillFields(); toast('Backup restored');
-  }catch{ toast('Invalid backup file'); }
-});
-$('#resetClicks').addEventListener('click', () => {
-  if(!confirm('Reset every click counter to zero?')) return;
-  Object.keys(state.links).forEach(id => state.links[id].clicks = 0);
-  pushAll();
-});
-$('#savePin').addEventListener('click', async () => {
-  const a = $('#newPin').value.trim(), b = $('#newPin2').value.trim();
-  if(!/^\d{4,12}$/.test(a)) return toast('PIN must be 4–12 digits');
-  if(a !== b) return toast('PINs do not match');
-  commit('settings/pinHash', await hashPin(a)); $('#newPin').value = $('#newPin2').value = ''; toast('PIN updated');
-});
-
-/* ============ boot ============ */
-renderAll();
-initFirebase();
-</script>
-</body>
-</html>
+    <div class="row"><input class="inp" id="bBg" placeholder="https://…/wallpaper.j
